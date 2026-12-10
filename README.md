@@ -133,10 +133,9 @@ models need. The SQLite scripts in `db_browser/` apply the same cleaning rules a
 and return the same numbers as every file in `results/`.
 
 1. *File > New Database*, save as `avocado.db`, and cancel the table editor that opens.
-2. *File > Import > Table from CSV file*, select all eight files in `data/raw/` at once, keep the default table
-   names (the file name without `.csv`), keep "Column names in first line" checked, **uncheck "Trim fields"** so
-   the raw data comes in as delivered, and click OK. If you import the files one at a time, name each table
-   after its file in the same way.
+2. *File > Import > Table from CSV file*, choose `data/hab_sales_2017_2024.csv`, name the table `raw_import`,
+   keep "Column names in first line" checked, **uncheck "Trim fields"** so the raw data comes in as delivered,
+   and click OK.
 3. In the *Execute SQL* tab, paste `db_browser/01_setup.sql`, press **F5**, then **Ctrl+S** to save. The last
    result should show 45,286 clean rows across 6 groups.
 4. Paste `db_browser/02_analysis_queries.sql`, highlight any one query, and press **Ctrl+Enter** to run it.
@@ -156,7 +155,9 @@ The run takes about two seconds and writes every table above to `results/` as CS
 ## Project structure
 
 ```
-├── data/raw/                     8 yearly HAB files (2017–2024)
+├── data/
+│   ├── raw/                      8 yearly HAB files (2017–2024)
+│   └── hab_sales_2017_2024.csv   the same 8 files stacked into one, for DB Browser
 ├── sql/
 │   ├── 01_load_raw.sql           Load raw CSVs as text
 │   ├── 02_clean.sql              Geography dimension, typed fact table, exclusion flags

@@ -11,3 +11,7 @@ December 2024, for the total U.S., 8 HAB regions and 50 metro markets.
 
 Columns used: `Geography`, `Current Year Week Ending`, `Type`, `ASP Current Year` (average selling price per
 avocado, USD, not inflation-adjusted) and `Total Bulk and Bags Units` (number of avocados sold).
+
+`hab_sales_2017_2024.csv` is the same eight files stacked into one, unchanged, with a `source_file_year` column
+added to record which yearly file each row came from. It exists so DB Browser for SQLite can load the data in a
+single import.

@@ -9,9 +9,10 @@
 -- Before running this:
 --   1. File > New Database... (save it as avocado.db)
 --      Close the "Edit table definition" window that opens (click Cancel).
---   2. File > Import > Table from CSV file... and select ALL EIGHT files in
---      data/raw/ at once (2017-plu-total-hab-data.csv ... 2024-...csv).
---        Table names:                keep the defaults (file name without .csv)
+--   2. File > Import > Table from CSV file... and pick data/hab_sales_2017_2024.csv
+--      (the eight yearly files in data/raw/ stacked into one, with a
+--      source_file_year column saying which file each row came from).
+--        Table name:                 raw_import
 --        Column names in first line: checked
 --        Field separator: ,   Quote character: "
 --        Trim fields:                UNCHECKED (so the raw data stays as delivered)
@@ -31,18 +32,11 @@ DROP TABLE IF EXISTS dim_geography;
 DROP TABLE IF EXISTS raw_hab_sales;
 
 -- ---------------------------------------------------------------------
--- Step 1: stack the eight yearly files into one raw staging table,
--- exactly as delivered, tagged with the file each row came from.
+-- Step 1: raw staging table: all eight yearly files, exactly as
+-- delivered, each row tagged with the file it came from.
 -- ---------------------------------------------------------------------
 CREATE TABLE raw_hab_sales AS
-SELECT *, '2017' AS source_file_year FROM "2017-plu-total-hab-data"
-UNION ALL SELECT *, '2018' FROM "2018-plu-total-hab-data"
-UNION ALL SELECT *, '2019' FROM "2019-plu-total-hab-data"
-UNION ALL SELECT *, '2020' FROM "2020-plu-total-hab-data"
-UNION ALL SELECT *, '2021' FROM "2021-plu-total-hab-data"
-UNION ALL SELECT *, '2022' FROM "2022-plu-total-hab-data"
-UNION ALL SELECT *, '2023' FROM "2023-plu-total-hab-data"
-UNION ALL SELECT *, '2024' FROM "2024-plu-total-hab-data";
+SELECT * FROM raw_import;
 
 -- ---------------------------------------------------------------------
 -- Step 2: geography dimension
