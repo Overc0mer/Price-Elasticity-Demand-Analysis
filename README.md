@@ -3,7 +3,7 @@
 How much do sales volume and revenue respond when prices change? This project answers that for U.S. Hass
 avocados using eight years of weekly retail scan data (2017–2024, 50 metro markets, ~45,800 records). The whole
 pipeline (loading, cleaning, data-quality checks, regression and revenue simulation) is written in SQL and runs
-in DuckDB.
+in DuckDB or in DB Browser for SQLite.
 
 ## Key findings
 
@@ -132,7 +132,26 @@ Region-level scenarios are in `results/11_revenue_scenarios_by_region.csv`.
 
 ## How to run
 
-Requires the [DuckDB](https://duckdb.org/docs/installation/) command-line tool (tested on version 2.0). From the project root:
+**Option A: DB Browser for SQLite (no code setup)**
+
+Requires DB Browser for SQLite 3.13 or later, which includes the math functions (`ln`, `power`, `sqrt`) the
+models need. The SQLite scripts in `db_browser/` apply the same cleaning rules and models as the DuckDB scripts
+and return the same numbers as every file in `results/`.
+
+1. *File > New Database*, save as `avocado.db`, and cancel the table editor that opens.
+2. *File > Import > Table from CSV file*, select all eight files in `data/raw/` at once, keep the default table
+   names (the file name without `.csv`), keep "Column names in first line" checked, **uncheck "Trim fields"** so
+   the raw data comes in as delivered, and click OK. If you import the files one at a time, name each table
+   after its file in the same way.
+3. In the *Execute SQL* tab, paste `db_browser/01_setup.sql`, press **F5**, then **Ctrl+S** to save. The last
+   result should show 45,286 clean rows across 6 groups.
+4. Paste `db_browser/02_analysis_queries.sql`, highlight any one query, and press **Ctrl+Enter** to run it.
+   Query numbers match the files in `results/`.
+
+**Option B: DuckDB command line**
+
+Requires the [DuckDB](https://duckdb.org/docs/installation/) command-line tool (tested on version 2.0). From the
+project root:
 
 ```bash
 duckdb avocado.duckdb < sql/run_all.sql
@@ -152,6 +171,9 @@ The run takes about two seconds and writes every table above to `results/` as CS
 │   ├── 05_elasticity.sql         Log-log fixed-effects regressions, clustered SEs
 │   ├── 06_revenue_impact.sql     Price bands, revenue scenarios
 │   └── run_all.sql               Runs 01–06 in order
+├── db_browser/
+│   ├── 01_setup.sql              SQLite version: load, clean, flag, fit models
+│   └── 02_analysis_queries.sql   SQLite version: queries 01–11, one per results file
 └── results/                      CSV output of every analysis
 ```
 
