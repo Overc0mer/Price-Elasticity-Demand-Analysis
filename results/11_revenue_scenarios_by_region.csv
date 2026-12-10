@@ -1,0 +1,15 @@
+region,avocado_type,elasticity,revenue_2024_usd_millions,revenue_change_pct_if_price_up_5pct,revenue_change_usd_millions,direction
+South Central,conventional,-0.664,279.4,1.7,4.6,price increase raises revenue
+Midsouth,conventional,-0.69,284.2,1.5,4.3,price increase raises revenue
+Southeast,conventional,-0.769,382.5,1.1,4.3,price increase raises revenue
+Northeast,conventional,-0.824,394.4,0.9,3.4,price increase raises revenue
+California,conventional,-0.843,426.4,0.8,3.3,price increase raises revenue
+Great Lakes,conventional,-0.883,286.6,0.6,1.6,price increase raises revenue
+West,conventional,-0.899,440.0,0.5,2.2,price increase raises revenue
+California,organic,-1.14,31.5,-0.7,-0.2,unclear: elasticity not distinguishable from -1
+West,organic,-1.17,37.6,-0.8,-0.3,unclear: elasticity not distinguishable from -1
+Southeast,organic,-1.185,29.9,-0.9,-0.3,unclear: elasticity not distinguishable from -1
+Midsouth,organic,-1.291,32.3,-1.4,-0.5,price increase lowers revenue
+Northeast,organic,-1.446,32.4,-2.2,-0.7,price increase lowers revenue
+Great Lakes,organic,-1.616,22.6,-3.0,-0.7,price increase lowers revenue
+South Central,organic,-1.981,16.0,-4.7,-0.7,price increase lowers revenue

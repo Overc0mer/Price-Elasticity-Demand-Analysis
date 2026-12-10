@@ -1,0 +1,9 @@
+avocado_type,elasticity,price_change_pct,baseline_price_usd,scenario_price_usd,baseline_units_millions,scenario_units_millions,baseline_revenue_usd_millions,scenario_revenue_usd_millions,revenue_change_pct
+conventional,-0.8,-10,1.143,1.029,2296.4,2498.3,2625.7,2571.0,-2.1
+conventional,-0.8,-5,1.143,1.086,2296.4,2392.5,2625.7,2598.9,-1.0
+conventional,-0.8,5,1.143,1.201,2296.4,2208.5,2625.7,2651.5,1.0
+conventional,-0.8,10,1.143,1.258,2296.4,2127.8,2625.7,2676.3,1.9
+organic,-1.35,-10,1.523,1.37,139.6,160.9,212.6,220.5,3.8
+organic,-1.35,-5,1.523,1.447,139.6,149.6,212.6,216.4,1.8
+organic,-1.35,5,1.523,1.599,139.6,130.7,212.6,209.0,-1.7
+organic,-1.35,10,1.523,1.675,139.6,122.7,212.6,205.6,-3.3

@@ -1,0 +1,9 @@
+spec,specification,avocado_type,elasticity,std_error,ci95_low,ci95_high,se_type,r2_within,observations,markets
+A,"Pooled OLS, no controls",conventional,-0.658,0.165,-0.98,-0.335,clustered by market-year,0.025,19074,50
+B,National weekly time series,conventional,-0.68,0.051,-0.779,-0.58,robust (HC),0.315,401,1
+C,Market x year fixed effects,conventional,-0.655,0.021,-0.697,-0.613,clustered by market-year,0.312,19074,50
+D,Two-way FE: market x year + week (preferred),conventional,-0.8,0.021,-0.841,-0.759,clustered by market-year,0.433,19074,50
+A,"Pooled OLS, no controls",organic,-0.411,0.173,-0.75,-0.072,clustered by market-year,0.008,18994,50
+B,National weekly time series,organic,-1.085,0.136,-1.352,-0.817,robust (HC),0.145,401,1
+C,Market x year fixed effects,organic,-0.969,0.038,-1.042,-0.895,clustered by market-year,0.251,18994,50
+D,Two-way FE: market x year + week (preferred),organic,-1.35,0.048,-1.445,-1.254,clustered by market-year,0.358,18994,50

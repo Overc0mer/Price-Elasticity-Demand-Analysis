@@ -1,0 +1,9 @@
+check_name,rows_affected,handling
+Raw rows loaded,45812,"Eight yearly HAB files, 2017-2024"
+Type label with trailing space ('Conventional '),3024,Trimmed and lower-cased so it matches 'conventional'
+"Exact duplicate rows (same geography, week, type)",2,Removed. Duplicates carried identical values
+Rows in scrambled 4-week block (2017-09-17 to 2017-10-08),432,Excluded: national total falls ~99% while market rows sum to over 2x a normal national week
+Single-week volume outliers (>4x or <1/4 of geography-year median),50,Flagged and excluded from models
+Single-week price outliers (>2x or <1/2 of geography-year median),42,Flagged and excluded from models
+Markets with no parent region in source mapping,4,Kept at market level. Added by HAB in 2021
+Clean rows available for analysis,45286,Rows in the sales_clean view
