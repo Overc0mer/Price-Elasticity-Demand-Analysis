@@ -1,25 +1,19 @@
 # Price Elasticity & Demand Analysis (SQL)
 
 How much do sales volume and revenue respond when prices change? This project answers that for U.S. Hass
-avocados using eight years of weekly retail scan data (2017–2024, 50 metro markets, ~45,800 records). The whole
-pipeline (loading, cleaning, data-quality checks, regression and revenue simulation) is written in SQL and runs
+avocados using eight years of weekly retail scan data spanning 50 metro markets and 45,800 records from 2017 to 2024. The whole
+pipeline is written in SQL and runs
 in DuckDB or in DB Browser for SQLite.
 
 ## Key findings
 
-1. **Conventional avocado demand is price-inelastic.** A 1% price increase cuts units sold by about **0.80%**
-   (95% CI −0.84 to −0.76). Because volume falls by less than price rises, **higher prices raise revenue**:
-   a 10% national price increase in 2024 would have lowered volume by ~7% and raised revenue by ~1.9%.
-2. **Organic demand is elastic.** A 1% price increase cuts units by about **1.35%** (95% CI −1.45 to −1.25),
-   so price cuts, not increases, grow organic revenue: a 10% cut would have raised 2024 revenue by ~3.8%.
-3. **Conventional demand has become less price-sensitive over time.** The elasticity moved from −0.86 to
-   −0.99 in 2017–2018 to about −0.61 in 2023–2024, consistent with avocados shifting from treat to staple.
-4. **Regional differences are real but don't change the direction.** For conventional avocados, every region
-   with enough data is inelastic, from −0.66 (South Central) to −0.90 (West). Organic ranges from −1.14
-   (California) to −1.98 (South Central).
-5. **Model choice matters.** A naive pooled regression understates both elasticities and, for organic, gets
-   the revenue conclusion backwards (−0.41, which would suggest price increases pay). Controlling for market
-   size, year, and nationwide weekly shocks is what produces credible estimates.
+1. **Conventional avocado demand is inelastic.** A 1% price increase cuts sales by about **0.80%**
+   (95% CI −0.84 to −0.76). Because sales volume falls by less than price rises, **higher prices increase revenue**.
+2. **Organic avocado demand is elastic.** A 1% price increase cuts sales by about **1.35%** (95% CI −1.45 to −1.25),
+   so lower prices increase organic avocado revenue.
+3. **Conventional demand has become less price-sensitive over time.** The elasticity moved from −0.86 to −0.99 in 2017–2018 to about −0.61 in 2023–2024, consistent with avocados shifting from specialty item to household staple.
+4. **There are noticeable regional differences in demand.** Across regions, price elasticity for conventional avocados ranges from −0.66 (South Central) to −0.90 (West). Elasticity for organic avocados ranges from −1.14 (California) to −1.98 (South Central).
+5. **The type of model used makes a difference.** A simple pooled regression understates both elasticities. For organic avocados specifically, it produces an elasticity of −0.41, which would suggest price hikes are profitable. Controlling for market size, year, and nationwide weekly shocks produces more credible estimates.
 
 ## Data
 
@@ -122,7 +116,7 @@ Region-level scenarios are in `results/11_revenue_scenarios_by_region.csv`.
 
 ## Limitations
 
-- **Observational data, not an experiment.** Spec D strips out market, year and nationwide weekly shocks, but a
+- **Observational (not experimental) data.** Spec D strips out market, year and nationwide weekly shocks, but a
   local demand shock that also moves local prices would still bias the estimate toward zero.
 - **Average selling price** blends regular and promotional prices and package sizes. It is not a shelf price.
 - **No cross-price effects.** Conventional and organic are modeled separately, so shoppers switching between them
